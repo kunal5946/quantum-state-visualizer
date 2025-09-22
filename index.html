@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quantum Circuit Visualizer</title>
+</head>
+<body>
+    <h1>Quantum Circuit Simulator</h1>
+
+    <form method="POST">
+        <label>Number of Qubits:</label>
+        <input type="number" name="qubits" value="1" min="1" max="5">
+        <button type="submit">Run</button>
+    </form>
+
+    {% if circuit_img %}
+        <h2>Circuit</h2>
+        <img src="data:image/png;base64,{{ circuit_img }}">
+    {% endif %}
+
+    {% if hist_img %}
+        <h2>Measurement Histogram</h2>
+        <img src="data:image/png;base64,{{ hist_img }}">
+    {% endif %}
+
+    {% if bloch_img %}
+        <h2>Bloch Sphere</h2>
+        <img src="data:image/png;base64,{{ bloch_img }}">
+    {% endif %}
+</body>
+</html>
